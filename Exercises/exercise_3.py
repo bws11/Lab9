@@ -7,7 +7,10 @@ class BankAccount:
         self.balance += amount
 
     def withdraw(self, amount: int) -> None:
-        self.balance -= amount
+        if self.balance - amount >= 0:
+            self.balance -= amount
+        else:
+            print("You are withdrawing too much")
 
     def check_balance(self) -> int:
         return self.balance
