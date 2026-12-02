@@ -8,20 +8,20 @@ class Library:
     def __init__(self):
         self.books: list[Book] = []
 
-    def add_book(self, book: Book):
+    def add_book(self, book: Book) -> None:
         self.books.append(book)
 
-    def borrow_book(self, book: str):
+    def borrow_book(self, book: str) -> None:
         for library_book in self.books:
             if library_book.title.lower() == book.lower() and library_book.is_avaliable == True:
                 library_book.is_avaliable = False
 
-    def return_book(self, book: str):
+    def return_book(self, book: str) -> None:
         for library_book in self.books:
             if library_book.title.lower() == book.lower() and library_book.is_avaliable == False:
                 library_book.is_avaliable = True
 
-    def display_books(self):
+    def display_books(self) -> None:
         print("\nAll books in the Library right now -----------------------------------------------------------------")
         for book in self.books:
             print(f"The title is {book.title}, the author is {book.author} and it is{" not" if book.is_avaliable == False else ""} avaliable")
